@@ -120,6 +120,18 @@ class DayOfWeek(OpenEnum):
     SUNDAY = "SUNDAY"
 
 
+class FillType(OpenEnum):
+    """What kind of fill this is."""
+
+    UNSPECIFIED = "UNSPECIFIED"
+    TRADE = "TRADE"
+    LIQUIDATION = "LIQUIDATION"
+    POSITION_DUST_SETTLEMENT = "POSITION_DUST_SETTLEMENT"
+    DELISTING_SETTLEMENT = "DELISTING_SETTLEMENT"
+    SPOT_DUST_SETTLEMENT = "SPOT_DUST_SETTLEMENT"
+    REPAYMENT_SETTLEMENT = "REPAYMENT_SETTLEMENT"
+
+
 class FundingRateAggregationType(OpenEnum):
     """Specifies different methods of aggregating historical funding rates"""
 
@@ -469,6 +481,15 @@ ENUM_CODES: dict[str, dict[str, int]] = {
     "CandlestickType": {"TRADE": 1, "MARK": 2, "INDEX": 3, "MID": 4},
     "ChasePriceMode": {"BEST_BID_ASK": 1},
     "DayOfWeek": {"MONDAY": 1, "TUESDAY": 2, "WEDNESDAY": 3, "THURSDAY": 4, "FRIDAY": 5, "SATURDAY": 6, "SUNDAY": 7},
+    "FillType": {
+        "UNSPECIFIED": 0,
+        "TRADE": 1,
+        "LIQUIDATION": 2,
+        "POSITION_DUST_SETTLEMENT": 3,
+        "DELISTING_SETTLEMENT": 4,
+        "SPOT_DUST_SETTLEMENT": 5,
+        "REPAYMENT_SETTLEMENT": 6,
+    },
     "FundingRateAggregationType": {"FUNDING_INTERVAL": 1, "ONE_HOURLY": 2, "FOUR_HOURLY": 3, "EIGHT_HOURLY": 4},
     "InstrumentSettlementPeriod": {"PERPETUAL": 1, "DAILY": 2, "WEEKLY": 3, "MONTHLY": 4, "QUARTERLY": 5},
     "InstrumentStatus": {

@@ -1727,6 +1727,8 @@ class Fill(GrvtModel, kw_only=True):
     """The RFQ this fill was cleared against. Only set for RFQ venue fills; unset otherwise"""
     counterparty_type: e.RfqCounterpartyType | None = None
     """The type of counterparty this fill was matched against (maker quote / resting order / forced-exit netting). Only set..."""
+    fill_type: e.FillType | None = None
+    """The kind of fill: a normal trade, a liquidation, or a settlement against GRVT"""
 
 
 class FundingAccountSummary(GrvtModel, kw_only=True):
