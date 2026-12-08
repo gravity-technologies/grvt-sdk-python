@@ -3752,6 +3752,7 @@ class SubAccount(m.GrvtModel, kw_only=True):
     sub_account_mode: e.SubAccountMode = msgspec.field(name="sa1")
     margin_balance: Decimal = msgspec.field(name="mb")
     algo_trading_enabled: bool = msgspec.field(name="at")
+    ltv: Decimal | None = msgspec.field(default=None, name="l")
 
 
 def to_full_SubAccount(t: Any) -> None:
@@ -3787,6 +3788,7 @@ def to_lite_SubAccount(v: m.SubAccount) -> SubAccount:
         sub_account_mode=v.sub_account_mode,
         margin_balance=v.margin_balance,
         algo_trading_enabled=v.algo_trading_enabled,
+        ltv=v.ltv,
     )
 
 

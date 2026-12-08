@@ -2282,6 +2282,8 @@ class SubAccount(GrvtModel, kw_only=True):
     """The margin balance of this sub account for cross margin"""
     algo_trading_enabled: bool
     """Whether algo trading is enabled for this sub account"""
+    ltv: Decimal | None = None
+    """Loan-to-value of the cross wallet, in percent: total borrowed value divided by total collateral value, each adjusted by..."""
 
 
 class SupportedAsset(GrvtModel, kw_only=True):
