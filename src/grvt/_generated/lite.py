@@ -171,7 +171,6 @@ class AlgoOrderState(m.GrvtModel, kw_only=True):
     reject_reason: e.OrderRejectReason = msgspec.field(name="rr")
     traded_size: Decimal = msgspec.field(name="ts")
     avg_fill_price: Decimal = msgspec.field(name="af")
-    trigger_time: Timestamp | None = msgspec.field(default=None, name="tt")
     update_time: Timestamp = msgspec.field(name="ut")
     chase: ChaseOrderState | None = msgspec.field(default=None, name="c")
     last_sub_order_id: str = msgspec.field(name="ls")
@@ -189,7 +188,6 @@ def to_lite_AlgoOrderState(v: m.AlgoOrderState) -> AlgoOrderState:
         reject_reason=v.reject_reason,
         traded_size=v.traded_size,
         avg_fill_price=v.avg_fill_price,
-        trigger_time=v.trigger_time,
         update_time=v.update_time,
         chase=None if v.chase is None else to_lite_ChaseOrderState(v.chase),
         last_sub_order_id=v.last_sub_order_id,

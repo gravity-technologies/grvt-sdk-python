@@ -123,8 +123,6 @@ class AlgoOrderState(GrvtModel, kw_only=True):
     """The total number of assets traded across all sub-orders"""
     avg_fill_price: Decimal
     """The average fill price across all sub-orders"""
-    trigger_time: Timestamp | None = None
-    """Time at which the algo order was triggered in unix nanoseconds, 0 if not triggered yet"""
     update_time: Timestamp
     """Time at which the algo order was updated by GRVT in unix nanoseconds"""
     chase: ChaseOrderState | None = None
