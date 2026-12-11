@@ -436,6 +436,7 @@ class ApiCancelAllOrdersRequest(m.GrvtModel, kw_only=True):
     kind: list[e.Kind] | None = msgspec.field(default=None, name="k")
     base: list[str] | None = msgspec.field(default=None, name="b")
     quote: list[str] | None = msgspec.field(default=None, name="q")
+    instruments: list[str] | None = msgspec.field(default=None, name="i")
 
 
 def to_full_ApiCancelAllOrdersRequest(t: Any) -> None:
@@ -443,7 +444,13 @@ def to_full_ApiCancelAllOrdersRequest(t: Any) -> None:
 
 
 def to_lite_ApiCancelAllOrdersRequest(v: m.ApiCancelAllOrdersRequest) -> ApiCancelAllOrdersRequest:
-    return ApiCancelAllOrdersRequest(sub_account_id=v.sub_account_id, kind=v.kind, base=v.base, quote=v.quote)
+    return ApiCancelAllOrdersRequest(
+        sub_account_id=v.sub_account_id,
+        kind=v.kind,
+        base=v.base,
+        quote=v.quote,
+        instruments=v.instruments,
+    )
 
 
 class ApiCancelOnDisconnectRequest(m.GrvtModel, kw_only=True):
@@ -709,6 +716,7 @@ class ApiFillHistoryRequest(m.GrvtModel, kw_only=True):
     end_time: Timestamp | None = msgspec.field(default=None, name="et")
     limit: int | None = msgspec.field(default=None, name="l")
     cursor: str | None = msgspec.field(default=None, name="c")
+    instruments: list[str] | None = msgspec.field(default=None, name="i")
 
 
 def to_full_ApiFillHistoryRequest(t: Any) -> None:
@@ -725,6 +733,7 @@ def to_lite_ApiFillHistoryRequest(v: m.ApiFillHistoryRequest) -> ApiFillHistoryR
         end_time=v.end_time,
         limit=v.limit,
         cursor=v.cursor,
+        instruments=v.instruments,
     )
 
 
@@ -772,6 +781,7 @@ class ApiFundingPaymentHistoryRequest(m.GrvtModel, kw_only=True):
     kind: list[e.Kind] | None = msgspec.field(default=None, name="k")
     base: list[str] | None = msgspec.field(default=None, name="b")
     quote: list[str] | None = msgspec.field(default=None, name="q")
+    instruments: list[str] | None = msgspec.field(default=None, name="i1")
 
 
 def to_full_ApiFundingPaymentHistoryRequest(t: Any) -> None:
@@ -789,6 +799,7 @@ def to_lite_ApiFundingPaymentHistoryRequest(v: m.ApiFundingPaymentHistoryRequest
         kind=v.kind,
         base=v.base,
         quote=v.quote,
+        instruments=v.instruments,
     )
 
 
@@ -1372,6 +1383,7 @@ class ApiOpenOrdersRequest(m.GrvtModel, kw_only=True):
     kind: list[e.Kind] | None = msgspec.field(default=None, name="k")
     base: list[str] | None = msgspec.field(default=None, name="b")
     quote: list[str] | None = msgspec.field(default=None, name="q")
+    instruments: list[str] | None = msgspec.field(default=None, name="i")
 
 
 def to_full_ApiOpenOrdersRequest(t: Any) -> None:
@@ -1379,7 +1391,13 @@ def to_full_ApiOpenOrdersRequest(t: Any) -> None:
 
 
 def to_lite_ApiOpenOrdersRequest(v: m.ApiOpenOrdersRequest) -> ApiOpenOrdersRequest:
-    return ApiOpenOrdersRequest(sub_account_id=v.sub_account_id, kind=v.kind, base=v.base, quote=v.quote)
+    return ApiOpenOrdersRequest(
+        sub_account_id=v.sub_account_id,
+        kind=v.kind,
+        base=v.base,
+        quote=v.quote,
+        instruments=v.instruments,
+    )
 
 
 class ApiOpenOrdersResponse(m.GrvtModel, kw_only=True):
@@ -1406,6 +1424,7 @@ class ApiOrderHistoryRequest(m.GrvtModel, kw_only=True):
     end_time: Timestamp | None = msgspec.field(default=None, name="et")
     limit: int | None = msgspec.field(default=None, name="l")
     cursor: str | None = msgspec.field(default=None, name="c")
+    instruments: list[str] | None = msgspec.field(default=None, name="i")
 
 
 def to_full_ApiOrderHistoryRequest(t: Any) -> None:
@@ -1422,6 +1441,7 @@ def to_lite_ApiOrderHistoryRequest(v: m.ApiOrderHistoryRequest) -> ApiOrderHisto
         end_time=v.end_time,
         limit=v.limit,
         cursor=v.cursor,
+        instruments=v.instruments,
     )
 
 
@@ -1543,6 +1563,7 @@ class ApiPositionHistoryRequest(m.GrvtModel, kw_only=True):
     is_long: bool | None = msgspec.field(default=None, name="il")
     is_short: bool | None = msgspec.field(default=None, name="is")
     margin_type: list[e.PositionMarginType] | None = msgspec.field(default=None, name="mt")
+    instruments: list[str] | None = msgspec.field(default=None, name="i")
 
 
 def to_full_ApiPositionHistoryRequest(t: Any) -> None:
@@ -1563,6 +1584,7 @@ def to_lite_ApiPositionHistoryRequest(v: m.ApiPositionHistoryRequest) -> ApiPosi
         is_long=v.is_long,
         is_short=v.is_short,
         margin_type=v.margin_type,
+        instruments=v.instruments,
     )
 
 

@@ -636,6 +636,14 @@ class InvalidCandlestickTypeForStablePerpError(ApiError):
     """3043 (HTTP 400): Candlestick type not supported for this instrument"""
 
 
+class InstrumentsFilterConflictError(ApiError):
+    """3050 (HTTP 400): Instruments filter cannot be combined with the instrument, kind, base or quote filters"""
+
+
+class TooManyInstrumentsError(ApiError):
+    """3051 (HTTP 400): Instruments filter has too many instruments"""
+
+
 class InsufficientBalanceToTransferError(ApiError):
     """4000 (HTTP 400): Insufficient balance to complete transfer"""
 
@@ -1157,6 +1165,8 @@ ERRORS: dict[int, type[ApiError]] = {
     3041: InvalidCandlestickTypeError,
     3042: InvalidCandlestickTypeForSpotError,
     3043: InvalidCandlestickTypeForStablePerpError,
+    3050: InstrumentsFilterConflictError,
+    3051: TooManyInstrumentsError,
     4000: InsufficientBalanceToTransferError,
     4002: TransferFailedReasonUnrefinedError,
     4004: BothTransferWalletTypeMustBeProvidedError,
@@ -1410,6 +1420,8 @@ STATUSES: dict[int, int] = {
     3041: 400,
     3042: 400,
     3043: 400,
+    3050: 400,
+    3051: 400,
     4000: 400,
     4002: 400,
     4004: 400,

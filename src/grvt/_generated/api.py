@@ -374,6 +374,7 @@ class AsyncApi:
         end_time: m.Timestamp | None = None,
         limit: int | None = None,
         cursor: str | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiFillHistoryResponse:
         """Query for all historical fills made by a single account. A single order can be matched multiple times, hence there is no real way to uniquely identify a trade."""
@@ -387,6 +388,7 @@ class AsyncApi:
             end_time=end_time,
             limit=limit,
             cursor=cursor,
+            instruments=instruments,
         )
         return await self.rt.call(
             specs.EXECUTION_FILL_HISTORY,
@@ -406,6 +408,7 @@ class AsyncApi:
         kind: list[m.e.Kind] | None = None,
         base: list[str] | None = None,
         quote: list[str] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiFundingPaymentHistoryResponse:
         """Query for all historical funding payments made by a single account."""
@@ -420,6 +423,7 @@ class AsyncApi:
             kind=kind,
             base=base,
             quote=quote,
+            instruments=instruments,
         )
         return await self.rt.call(
             specs.EXECUTION_FUNDING_PAYMENT_HISTORY,
@@ -658,6 +662,7 @@ class AsyncApi:
         kind: list[m.e.Kind] | None = None,
         base: list[str] | None = None,
         quote: list[str] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.AckResponse:
         """Cancel all orders on the orderbook for this trading account. This may not match new orders in flight.
@@ -665,7 +670,13 @@ class AsyncApi:
         Never retried; an ambiguous failure raises OrderStateUnknown.
         """
         sub_account_id = self.rt.account(sub_account_id, required=True)
-        req = m.ApiCancelAllOrdersRequest(sub_account_id=w.as_str(sub_account_id), kind=kind, base=base, quote=quote)
+        req = m.ApiCancelAllOrdersRequest(
+            sub_account_id=w.as_str(sub_account_id),
+            kind=kind,
+            base=base,
+            quote=quote,
+            instruments=instruments,
+        )
         return await self.rt.call(
             specs.ORDER_CANCEL_ALL_ORDERS,
             req,
@@ -765,11 +776,18 @@ class AsyncApi:
         kind: list[m.e.Kind] | None = None,
         base: list[str] | None = None,
         quote: list[str] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiOpenOrdersResponse:
         """Retrieves all open orders for the account. This may not match new orders in flight."""
         sub_account_id = self.rt.account(sub_account_id, required=True)
-        req = m.ApiOpenOrdersRequest(sub_account_id=w.as_str(sub_account_id), kind=kind, base=base, quote=quote)
+        req = m.ApiOpenOrdersRequest(
+            sub_account_id=w.as_str(sub_account_id),
+            kind=kind,
+            base=base,
+            quote=quote,
+            instruments=instruments,
+        )
         return await self.rt.call(
             specs.ORDER_OPEN_ORDERS,
             req,
@@ -787,6 +805,7 @@ class AsyncApi:
         end_time: m.Timestamp | None = None,
         limit: int | None = None,
         cursor: str | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiOrderHistoryResponse:
         """Retrieves the order history for the account."""
@@ -800,6 +819,7 @@ class AsyncApi:
             end_time=end_time,
             limit=limit,
             cursor=cursor,
+            instruments=instruments,
         )
         return await self.rt.call(
             specs.ORDER_ORDER_HISTORY,
@@ -947,6 +967,7 @@ class AsyncApi:
         is_long: bool | None = None,
         is_short: bool | None = None,
         margin_type: list[m.e.PositionMarginType] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiPositionHistoryResponse:
         """Query for position lifecycle records for a single sub account."""
@@ -964,6 +985,7 @@ class AsyncApi:
             is_long=is_long,
             is_short=is_short,
             margin_type=margin_type,
+            instruments=instruments,
         )
         return await self.rt.call(
             specs.POSITION_POSITION_HISTORY,
@@ -1849,6 +1871,7 @@ class SyncApi:
         end_time: m.Timestamp | None = None,
         limit: int | None = None,
         cursor: str | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiFillHistoryResponse:
         """Query for all historical fills made by a single account. A single order can be matched multiple times, hence there is no real way to uniquely identify a trade."""
@@ -1862,6 +1885,7 @@ class SyncApi:
                 end_time=end_time,
                 limit=limit,
                 cursor=cursor,
+                instruments=instruments,
                 options=options,
             )
         )
@@ -1878,6 +1902,7 @@ class SyncApi:
         kind: list[m.e.Kind] | None = None,
         base: list[str] | None = None,
         quote: list[str] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiFundingPaymentHistoryResponse:
         """Query for all historical funding payments made by a single account."""
@@ -1892,6 +1917,7 @@ class SyncApi:
                 kind=kind,
                 base=base,
                 quote=quote,
+                instruments=instruments,
                 options=options,
             )
         )
@@ -2062,6 +2088,7 @@ class SyncApi:
         kind: list[m.e.Kind] | None = None,
         base: list[str] | None = None,
         quote: list[str] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.AckResponse:
         """Cancel all orders on the orderbook for this trading account. This may not match new orders in flight."""
@@ -2071,6 +2098,7 @@ class SyncApi:
                 kind=kind,
                 base=base,
                 quote=quote,
+                instruments=instruments,
                 options=options,
             )
         )
@@ -2140,11 +2168,19 @@ class SyncApi:
         kind: list[m.e.Kind] | None = None,
         base: list[str] | None = None,
         quote: list[str] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiOpenOrdersResponse:
         """Retrieves all open orders for the account. This may not match new orders in flight."""
         return self._runner.run(
-            self._async.open_orders(sub_account_id=sub_account_id, kind=kind, base=base, quote=quote, options=options)
+            self._async.open_orders(
+                sub_account_id=sub_account_id,
+                kind=kind,
+                base=base,
+                quote=quote,
+                instruments=instruments,
+                options=options,
+            )
         )
 
     def order_history(
@@ -2158,6 +2194,7 @@ class SyncApi:
         end_time: m.Timestamp | None = None,
         limit: int | None = None,
         cursor: str | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiOrderHistoryResponse:
         """Retrieves the order history for the account."""
@@ -2171,6 +2208,7 @@ class SyncApi:
                 end_time=end_time,
                 limit=limit,
                 cursor=cursor,
+                instruments=instruments,
                 options=options,
             )
         )
@@ -2298,6 +2336,7 @@ class SyncApi:
         is_long: bool | None = None,
         is_short: bool | None = None,
         margin_type: list[m.e.PositionMarginType] | None = None,
+        instruments: list[str] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiPositionHistoryResponse:
         """Query for position lifecycle records for a single sub account."""
@@ -2315,6 +2354,7 @@ class SyncApi:
                 is_long=is_long,
                 is_short=is_short,
                 margin_type=margin_type,
+                instruments=instruments,
                 options=options,
             )
         )

@@ -281,6 +281,8 @@ class ApiCancelAllOrdersRequest(GrvtModel, kw_only=True):
     """The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be..."""
     quote: list[str] | None = None
     """The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be..."""
+    instruments: list[str] | None = None
+    """The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only..."""
 
 
 class ApiCancelOnDisconnectRequest(GrvtModel, kw_only=True):
@@ -461,6 +463,8 @@ class ApiFillHistoryRequest(GrvtModel, kw_only=True):
     """The limit to query for. Defaults to 500; Max 1000"""
     cursor: str | None = None
     """The cursor to indicate when to start the query from"""
+    instruments: list[str] | None = None
+    """The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only..."""
 
 
 class ApiFillHistoryResponse(GrvtModel, kw_only=True):
@@ -502,6 +506,8 @@ class ApiFundingPaymentHistoryRequest(GrvtModel, kw_only=True):
     """The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be..."""
     quote: list[str] | None = None
     """The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be..."""
+    instruments: list[str] | None = None
+    """The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only..."""
 
 
 class ApiFundingPaymentHistoryResponse(GrvtModel, kw_only=True):
@@ -836,6 +842,8 @@ class ApiOpenOrdersRequest(GrvtModel, kw_only=True):
     """The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be..."""
     quote: list[str] | None = None
     """The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be..."""
+    instruments: list[str] | None = None
+    """The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only..."""
 
 
 class ApiOpenOrdersResponse(GrvtModel, kw_only=True):
@@ -864,6 +872,8 @@ class ApiOrderHistoryRequest(GrvtModel, kw_only=True):
     """The limit to query for. Defaults to 500; Max 1000"""
     cursor: str | None = None
     """The cursor to indicate when to start the query from"""
+    instruments: list[str] | None = None
+    """The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only..."""
 
 
 class ApiOrderHistoryResponse(GrvtModel, kw_only=True):
@@ -969,6 +979,8 @@ class ApiPositionHistoryRequest(GrvtModel, kw_only=True):
     """Set to true to filter for short positions. If both is_long and is_short are false (default), positions of both..."""
     margin_type: list[e.PositionMarginType] | None = None
     """The margin type filter to apply. If nil, this defaults to all margin types. Otherwise, only positions matching the..."""
+    instruments: list[str] | None = None
+    """The instrument filter to apply, as exact instrument names. If nil, this defaults to all instruments. Otherwise, only..."""
 
 
 class ApiPositionHistoryResponse(GrvtModel, kw_only=True):
