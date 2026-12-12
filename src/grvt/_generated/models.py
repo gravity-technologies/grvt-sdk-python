@@ -3713,6 +3713,15 @@ class EdgeLoginError(GrvtModel, kw_only=True):
     """Human-readable reason."""
 
 
+class EdgeWalletLoginError(GrvtModel, kw_only=True):
+    """EdgeWalletLoginError."""
+
+    status: int
+    """HTTP status code, repeated in the body."""
+    message: str
+    """Human-readable reason."""
+
+
 class EdgeWalletLoginRequest(GrvtModel, kw_only=True):
     """EdgeWalletLoginRequest."""
 
