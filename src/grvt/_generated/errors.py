@@ -872,6 +872,10 @@ class MaintenanceCreateOrderBlockedError(ApiError):
     """7306 (HTTP 400): Order creation is temporarily blocked during the corporate action / maintenance window"""
 
 
+class OpenInterestCapExceededError(ApiError):
+    """7307 (HTTP 400): Order creation is blocked: this instrument has reached its open-interest cap. Only position-reducing orders..."""
+
+
 class AddMarginFailedError(ApiError):
     """7450 (HTTP 400): Add margin failed"""
 
@@ -1026,6 +1030,22 @@ class AlgoTradingNotEnabledError(ApiError):
 
 class AlgoOrderIDShouldBeEmptyError(ApiError):
     """7924 (HTTP 400): Algo order ID should be empty when creating an algo order"""
+
+
+class ChaseMaxDistanceInvalidError(ApiError):
+    """7925 (HTTP 400): Invalid max chase distance. It must be at least one tick, a multiple of the tick size, and within the allowed share of..."""
+
+
+class MaxAlgoOrdersPerInstrumentExceedError(ApiError):
+    """7926 (HTTP 400): Max algo orders per instrument and direction exceeded for this account"""
+
+
+class MaxAlgoOrdersExceededError(ApiError):
+    """7927 (HTTP 429): Max algo orders exceeded for this account"""
+
+
+class AlgoOrderCapacityReachedError(ApiError):
+    """7928 (HTTP 503): Algo orders are temporarily at capacity. Please try again later"""
 
 
 ERRORS: dict[int, type[ApiError]] = {
@@ -1244,6 +1264,7 @@ ERRORS: dict[int, type[ApiError]] = {
     7303: DelistCreateOrderBlockedError,
     7304: DelistPositionOpenBlockedError,
     7306: MaintenanceCreateOrderBlockedError,
+    7307: OpenInterestCapExceededError,
     7450: AddMarginFailedError,
     7451: AddMarginToEmptyPositionError,
     7452: AddMarginToNonIsolatedPositionError,
@@ -1283,8 +1304,12 @@ ERRORS: dict[int, type[ApiError]] = {
     7922: ChaseOrderStablePerpDisabledError,
     7923: AlgoTradingNotEnabledError,
     7924: AlgoOrderIDShouldBeEmptyError,
+    7925: ChaseMaxDistanceInvalidError,
+    7926: MaxAlgoOrdersPerInstrumentExceedError,
+    7927: MaxAlgoOrdersExceededError,
+    7928: AlgoOrderCapacityReachedError,
 }
-RETRYABLE: set[int] = {1006, 1009, 1014, 1015, 7920, 7921, 7922}
+RETRYABLE: set[int] = {1006, 1009, 1014, 1015, 7920, 7921, 7922, 7928}
 
 # code -> the contract's HTTP status for it; the runtime decides from it whether a write error is a
 # definite rejection (sdk/contract/behavior.json write_rejected_statuses).
@@ -1504,6 +1529,7 @@ STATUSES: dict[int, int] = {
     7303: 400,
     7304: 400,
     7306: 400,
+    7307: 400,
     7450: 400,
     7451: 400,
     7452: 400,
@@ -1543,5 +1569,9 @@ STATUSES: dict[int, int] = {
     7922: 503,
     7923: 403,
     7924: 400,
+    7925: 400,
+    7926: 400,
+    7927: 429,
+    7928: 503,
 }
 register_error_codes(ERRORS, RETRYABLE, STATUSES)
