@@ -1008,6 +1008,26 @@ class TradingCouponNotTransferableError(ApiError):
     """7901 (HTTP 400): Trading coupons move only by an adjustment or a liquidation."""
 
 
+class AlgoOrderDisabledError(ApiError):
+    """7920 (HTTP 503): Algo orders are currently disabled"""
+
+
+class ChaseOrderDisabledError(ApiError):
+    """7921 (HTTP 503): Chase orders are currently disabled"""
+
+
+class ChaseOrderStablePerpDisabledError(ApiError):
+    """7922 (HTTP 503): Chase orders are currently disabled for stable perpetuals"""
+
+
+class AlgoTradingNotEnabledError(ApiError):
+    """7923 (HTTP 403): Algo trading is not enabled for this sub account. Enable algo trading before creating an algo order"""
+
+
+class AlgoOrderIDShouldBeEmptyError(ApiError):
+    """7924 (HTTP 400): Algo order ID should be empty when creating an algo order"""
+
+
 ERRORS: dict[int, type[ApiError]] = {
     1000: UnauthorizedError,
     1001: ForbiddenError,
@@ -1258,8 +1278,13 @@ ERRORS: dict[int, type[ApiError]] = {
     7811: NegativeBalanceError,
     7812: ValueOverflowError,
     7901: TradingCouponNotTransferableError,
+    7920: AlgoOrderDisabledError,
+    7921: ChaseOrderDisabledError,
+    7922: ChaseOrderStablePerpDisabledError,
+    7923: AlgoTradingNotEnabledError,
+    7924: AlgoOrderIDShouldBeEmptyError,
 }
-RETRYABLE: set[int] = {1006, 1009, 1014, 1015}
+RETRYABLE: set[int] = {1006, 1009, 1014, 1015, 7920, 7921, 7922}
 
 # code -> the contract's HTTP status for it; the runtime decides from it whether a write error is a
 # definite rejection (sdk/contract/behavior.json write_rejected_statuses).
@@ -1513,5 +1538,10 @@ STATUSES: dict[int, int] = {
     7811: 400,
     7812: 400,
     7901: 400,
+    7920: 503,
+    7921: 503,
+    7922: 503,
+    7923: 403,
+    7924: 400,
 }
 register_error_codes(ERRORS, RETRYABLE, STATUSES)
