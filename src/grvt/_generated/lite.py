@@ -2570,6 +2570,7 @@ class ClientTier(m.GrvtModel, kw_only=True):
     spot_taker_fee: int = msgspec.field(name="st")
     spot_maker_fee: int = msgspec.field(name="sm")
     spot_borrow_configs: list[ApiSpotBorrowConfig] | None = msgspec.field(name="sb")
+    algo_chase_bbo_fee: int | None = msgspec.field(default=None, name="ac")
 
 
 def to_full_ClientTier(t: Any) -> None:
@@ -2589,6 +2590,7 @@ def to_lite_ClientTier(v: m.ClientTier) -> ClientTier:
         spot_taker_fee=v.spot_taker_fee,
         spot_maker_fee=v.spot_maker_fee,
         spot_borrow_configs=None if v.spot_borrow_configs is None else [to_lite_ApiSpotBorrowConfig(x) for x in v.spot_borrow_configs],
+        algo_chase_bbo_fee=v.algo_chase_bbo_fee,
     )
 
 

@@ -1614,6 +1614,8 @@ class ClientTier(GrvtModel, kw_only=True):
     spot_maker_fee: int
     spot_borrow_configs: list[ApiSpotBorrowConfig] | None
     """Per-currency borrow & collateral limits for this tier. Populated only in the funding_account_summary response; empty in..."""
+    algo_chase_bbo_fee: int | None = None
+    """Flat maker fee rate of a chase algo order in Best Bid/Ask mode, in centi-beeps."""
 
 
 class CurrencyDetail(GrvtModel, kw_only=True):
