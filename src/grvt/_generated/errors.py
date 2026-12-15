@@ -1048,6 +1048,14 @@ class AlgoOrderCapacityReachedError(ApiError):
     """7928 (HTTP 503): Algo orders are temporarily at capacity. Please try again later"""
 
 
+class InvalidAlgoOrderIDError(ApiError):
+    """7929 (HTTP 400): Either algo order ID or client order ID must be supplied"""
+
+
+class AlgoOrderIDShouldBeSuppliedError(ApiError):
+    """7932 (HTTP 400): Algo order ID should be supplied for algo sub order history"""
+
+
 ERRORS: dict[int, type[ApiError]] = {
     1000: UnauthorizedError,
     1001: ForbiddenError,
@@ -1308,6 +1316,8 @@ ERRORS: dict[int, type[ApiError]] = {
     7926: MaxAlgoOrdersPerInstrumentExceedError,
     7927: MaxAlgoOrdersExceededError,
     7928: AlgoOrderCapacityReachedError,
+    7929: InvalidAlgoOrderIDError,
+    7932: AlgoOrderIDShouldBeSuppliedError,
 }
 RETRYABLE: set[int] = {1006, 1009, 1014, 1015, 7920, 7921, 7922, 7928}
 
@@ -1573,5 +1583,7 @@ STATUSES: dict[int, int] = {
     7926: 400,
     7927: 429,
     7928: 503,
+    7929: 400,
+    7932: 400,
 }
 register_error_codes(ERRORS, RETRYABLE, STATUSES)

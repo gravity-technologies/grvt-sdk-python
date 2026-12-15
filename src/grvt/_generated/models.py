@@ -173,6 +173,14 @@ class ApiAlgoOrderHistoryRequest(GrvtModel, kw_only=True):
     """The limit to query for. Defaults to 500; Max 1000"""
     cursor: str | None = None
     """The cursor to indicate when to start the query from"""
+    kind: list[e.Kind] | None = None
+    """The kind filter to apply. If nil, this defaults to all kinds. Otherwise, only entries matching the filter will be..."""
+    base: list[str] | None = None
+    """The base filter to apply. If nil, this defaults to all bases. Otherwise, only entries matching the filter will be..."""
+    quote: list[str] | None = None
+    """The quote filter to apply. If nil, this defaults to all quotes. Otherwise, only entries matching the filter will be..."""
+    status: list[e.OrderStatus] | None = None
+    """The status filter to apply. If nil, this defaults to all statuses. Otherwise, only entries matching the filter will be..."""
 
 
 class ApiAlgoOrderHistoryResponse(GrvtModel, kw_only=True):
@@ -191,6 +199,10 @@ class ApiAlgoSubOrderHistoryRequest(GrvtModel, kw_only=True):
     """The subaccount ID to filter by"""
     algo_order_id: str
     """The `algo_order_id` whose sub-orders are retrieved"""
+    limit: int | None = None
+    """The limit to query for. Defaults to 500; Max 1000"""
+    cursor: str | None = None
+    """The cursor to indicate when to start the query from"""
 
 
 class ApiAlgoSubOrderHistoryResponse(GrvtModel, kw_only=True):
@@ -198,6 +210,8 @@ class ApiAlgoSubOrderHistoryResponse(GrvtModel, kw_only=True):
 
     result: list[Order] | None
     """The sub-orders of the requested algo order"""
+    next: str
+    """The cursor to indicate when to start the query from"""
 
 
 class ApiAuthorizedBuilder(GrvtModel, kw_only=True):
@@ -1600,6 +1614,8 @@ class ChaseOrderState(GrvtModel, kw_only=True):
 
     reprice_count: int
     """The number of successful re-prices of this algo order's sub-orders"""
+    last_price: Decimal
+    """The limit price of the latest sub-order placed for this algo order, 0 until the first sub-order is placed"""
 
 
 class ClientTier(GrvtModel, kw_only=True):
@@ -3135,6 +3151,8 @@ class ApiAlgoSubOrderHistoryResponseInput(GrvtModel, kw_only=True):
 
     result: list[OrderInput] | None
     """The sub-orders of the requested algo order"""
+    next: str
+    """The cursor to indicate when to start the query from"""
 
 
 class ApiBulkOrdersRequestInput(GrvtModel, kw_only=True):

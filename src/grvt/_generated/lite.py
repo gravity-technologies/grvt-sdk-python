@@ -248,6 +248,10 @@ class ApiAlgoOrderHistoryRequest(m.GrvtModel, kw_only=True):
     end_time: Timestamp | None = msgspec.field(default=None, name="et")
     limit: int | None = msgspec.field(default=None, name="l")
     cursor: str | None = msgspec.field(default=None, name="c")
+    kind: list[e.Kind] | None = msgspec.field(default=None, name="k")
+    base: list[str] | None = msgspec.field(default=None, name="b")
+    quote: list[str] | None = msgspec.field(default=None, name="q")
+    status: list[e.OrderStatus] | None = msgspec.field(default=None, name="s")
 
 
 def to_full_ApiAlgoOrderHistoryRequest(t: Any) -> None:
@@ -262,6 +266,10 @@ def to_lite_ApiAlgoOrderHistoryRequest(v: m.ApiAlgoOrderHistoryRequest) -> ApiAl
         end_time=v.end_time,
         limit=v.limit,
         cursor=v.cursor,
+        kind=v.kind,
+        base=v.base,
+        quote=v.quote,
+        status=v.status,
     )
 
 
@@ -287,6 +295,8 @@ def to_lite_ApiAlgoOrderHistoryResponse(v: m.ApiAlgoOrderHistoryResponse) -> Api
 class ApiAlgoSubOrderHistoryRequest(m.GrvtModel, kw_only=True):
     sub_account_id: str = msgspec.field(name="sa")
     algo_order_id: str = msgspec.field(name="ao")
+    limit: int | None = msgspec.field(default=None, name="l")
+    cursor: str | None = msgspec.field(default=None, name="c")
 
 
 def to_full_ApiAlgoSubOrderHistoryRequest(t: Any) -> None:
@@ -294,11 +304,17 @@ def to_full_ApiAlgoSubOrderHistoryRequest(t: Any) -> None:
 
 
 def to_lite_ApiAlgoSubOrderHistoryRequest(v: m.ApiAlgoSubOrderHistoryRequest) -> ApiAlgoSubOrderHistoryRequest:
-    return ApiAlgoSubOrderHistoryRequest(sub_account_id=v.sub_account_id, algo_order_id=v.algo_order_id)
+    return ApiAlgoSubOrderHistoryRequest(
+        sub_account_id=v.sub_account_id,
+        algo_order_id=v.algo_order_id,
+        limit=v.limit,
+        cursor=v.cursor,
+    )
 
 
 class ApiAlgoSubOrderHistoryResponse(m.GrvtModel, kw_only=True):
     result: list[Order] | None = msgspec.field(name="r")
+    next: str = msgspec.field(name="n")
 
 
 def to_full_ApiAlgoSubOrderHistoryResponse(t: Any) -> None:
@@ -309,7 +325,10 @@ def to_full_ApiAlgoSubOrderHistoryResponse(t: Any) -> None:
 
 
 def to_lite_ApiAlgoSubOrderHistoryResponse(v: m.ApiAlgoSubOrderHistoryResponse) -> ApiAlgoSubOrderHistoryResponse:
-    return ApiAlgoSubOrderHistoryResponse(result=None if v.result is None else [to_lite_Order(x) for x in v.result])
+    return ApiAlgoSubOrderHistoryResponse(
+        result=None if v.result is None else [to_lite_Order(x) for x in v.result],
+        next=v.next,
+    )
 
 
 class ApiAuthorizedBuilder(m.GrvtModel, kw_only=True):
@@ -2551,6 +2570,7 @@ def to_lite_ChaseAlgoOrderMetadata(v: m.ChaseAlgoOrderMetadata) -> ChaseAlgoOrde
 
 class ChaseOrderState(m.GrvtModel, kw_only=True):
     reprice_count: int = msgspec.field(name="rc")
+    last_price: Decimal = msgspec.field(name="lp")
 
 
 def to_full_ChaseOrderState(t: Any) -> None:
@@ -2558,7 +2578,7 @@ def to_full_ChaseOrderState(t: Any) -> None:
 
 
 def to_lite_ChaseOrderState(v: m.ChaseOrderState) -> ChaseOrderState:
-    return ChaseOrderState(reprice_count=v.reprice_count)
+    return ChaseOrderState(reprice_count=v.reprice_count, last_price=v.last_price)
 
 
 class ClientTier(m.GrvtModel, kw_only=True):

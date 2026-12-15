@@ -118,6 +118,10 @@ class AsyncApi:
         end_time: m.Timestamp | None = None,
         limit: int | None = None,
         cursor: str | None = None,
+        kind: list[m.e.Kind] | None = None,
+        base: list[str] | None = None,
+        quote: list[str] | None = None,
+        status: list[m.e.OrderStatus] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiAlgoOrderHistoryResponse:
         """Retrieves the algo order history for the account. Returns one row per terminated or filled parent algo order, not per sub-order."""
@@ -129,6 +133,10 @@ class AsyncApi:
             end_time=end_time,
             limit=limit,
             cursor=cursor,
+            kind=kind,
+            base=base,
+            quote=quote,
+            status=status,
         )
         return await self.rt.call(
             specs.ALGO_ORDER_ALGO_ORDER_HISTORY,
@@ -141,6 +149,8 @@ class AsyncApi:
         *,
         algo_order_id: int | str,
         sub_account_id: int | str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiAlgoSubOrderHistoryResponse:
         """Retrieves the terminal sub-orders of an algo order. A sub-order appears once it reaches a terminal state: partially filled and superseded, fully filled..."""
@@ -148,6 +158,8 @@ class AsyncApi:
         req = m.ApiAlgoSubOrderHistoryRequest(
             algo_order_id=w.as_str(algo_order_id),
             sub_account_id=w.as_str(sub_account_id),
+            limit=limit,
+            cursor=cursor,
         )
         return await self.rt.call(
             specs.ALGO_ORDER_ALGO_SUB_ORDER_HISTORY,
@@ -1657,6 +1669,10 @@ class SyncApi:
         end_time: m.Timestamp | None = None,
         limit: int | None = None,
         cursor: str | None = None,
+        kind: list[m.e.Kind] | None = None,
+        base: list[str] | None = None,
+        quote: list[str] | None = None,
+        status: list[m.e.OrderStatus] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiAlgoOrderHistoryResponse:
         """Retrieves the algo order history for the account. Returns one row per terminated or filled parent algo order, not per sub-order."""
@@ -1668,6 +1684,10 @@ class SyncApi:
                 end_time=end_time,
                 limit=limit,
                 cursor=cursor,
+                kind=kind,
+                base=base,
+                quote=quote,
+                status=status,
                 options=options,
             )
         )
@@ -1677,6 +1697,8 @@ class SyncApi:
         *,
         algo_order_id: int | str,
         sub_account_id: int | str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiAlgoSubOrderHistoryResponse:
         """Retrieves the terminal sub-orders of an algo order. A sub-order appears once it reaches a terminal state: partially filled and superseded, fully filled..."""
@@ -1684,6 +1706,8 @@ class SyncApi:
             self._async.algo_sub_order_history(
                 algo_order_id=algo_order_id,
                 sub_account_id=sub_account_id,
+                limit=limit,
+                cursor=cursor,
                 options=options,
             )
         )
