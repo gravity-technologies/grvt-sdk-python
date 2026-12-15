@@ -312,6 +312,10 @@ class NewLeverageAboveMaximumError(ApiError):
     """2108 (HTTP 400): Attempted to set leverage above maximum"""
 
 
+class MarginTypeChangeFailedHasOpenAlgoOrdersError(ApiError):
+    """2109 (HTTP 400): Margin type change failed, has open algo orders for this instrument"""
+
+
 class InvalidTriggerByError(ApiError):
     """2110 (HTTP 400): Invalid trigger by"""
 
@@ -1052,6 +1056,10 @@ class InvalidAlgoOrderIDError(ApiError):
     """7929 (HTTP 400): Either algo order ID or client order ID must be supplied"""
 
 
+class CannotCancelAlgoSubOrderError(ApiError):
+    """7931 (HTTP 400): This order belongs to an algo order and cannot be cancelled on its own. Cancel the algo order instead"""
+
+
 class AlgoOrderIDShouldBeSuppliedError(ApiError):
     """7932 (HTTP 400): Algo order ID should be supplied for algo sub order history"""
 
@@ -1132,6 +1140,7 @@ ERRORS: dict[int, type[ApiError]] = {
     2105: MarginTypeChangeFailedError,
     2107: NewLeverageBelowMinimumError,
     2108: NewLeverageAboveMaximumError,
+    2109: MarginTypeChangeFailedHasOpenAlgoOrdersError,
     2110: InvalidTriggerByError,
     2111: UnsupportedTriggerByError,
     2112: InvalidTriggerOrderError,
@@ -1317,6 +1326,7 @@ ERRORS: dict[int, type[ApiError]] = {
     7927: MaxAlgoOrdersExceededError,
     7928: AlgoOrderCapacityReachedError,
     7929: InvalidAlgoOrderIDError,
+    7931: CannotCancelAlgoSubOrderError,
     7932: AlgoOrderIDShouldBeSuppliedError,
 }
 RETRYABLE: set[int] = {1006, 1009, 1014, 1015, 7920, 7921, 7922, 7928}
@@ -1399,6 +1409,7 @@ STATUSES: dict[int, int] = {
     2105: 400,
     2107: 400,
     2108: 400,
+    2109: 400,
     2110: 400,
     2111: 400,
     2112: 400,
@@ -1584,6 +1595,7 @@ STATUSES: dict[int, int] = {
     7927: 429,
     7928: 503,
     7929: 400,
+    7931: 400,
     7932: 400,
 }
 register_error_codes(ERRORS, RETRYABLE, STATUSES)
