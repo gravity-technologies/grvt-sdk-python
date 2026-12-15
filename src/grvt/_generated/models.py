@@ -1791,6 +1791,8 @@ class FundingPayment(GrvtModel, kw_only=True):
     """The amount of the funding payment. Positive if paid, negative if received"""
     tx_id: str
     """The transaction ID of the funding payment."""
+    funding_type: e.FundingType
+    """REGULAR for interval funding; SPECIAL for a cash dividend settled through funding, as Binance's special funding fee."""
 
 
 class FuturesWalletAssets(GrvtModel, kw_only=True):

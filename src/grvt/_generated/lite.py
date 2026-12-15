@@ -2811,6 +2811,7 @@ class FundingPayment(m.GrvtModel, kw_only=True):
     currency: str = msgspec.field(name="c")
     amount: Decimal = msgspec.field(name="a")
     tx_id: str = msgspec.field(name="ti")
+    funding_type: e.FundingType = msgspec.field(name="ft")
 
 
 def to_full_FundingPayment(t: Any) -> None:
@@ -2825,6 +2826,7 @@ def to_lite_FundingPayment(v: m.FundingPayment) -> FundingPayment:
         currency=v.currency,
         amount=v.amount,
         tx_id=v.tx_id,
+        funding_type=v.funding_type,
     )
 
 

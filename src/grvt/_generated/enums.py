@@ -141,6 +141,13 @@ class FundingRateAggregationType(OpenEnum):
     EIGHT_HOURLY = "EIGHT_HOURLY"
 
 
+class FundingType(OpenEnum):
+    """Kind of a funding payment record"""
+
+    REGULAR = "REGULAR"
+    SPECIAL = "SPECIAL"
+
+
 class InstrumentSettlementPeriod(OpenEnum):
     """InstrumentSettlementPeriod."""
 
@@ -494,6 +501,7 @@ ENUM_CODES: dict[str, dict[str, int]] = {
         "REPAYMENT_SETTLEMENT": 6,
     },
     "FundingRateAggregationType": {"FUNDING_INTERVAL": 1, "ONE_HOURLY": 2, "FOUR_HOURLY": 3, "EIGHT_HOURLY": 4},
+    "FundingType": {"REGULAR": 1, "SPECIAL": 2},
     "InstrumentSettlementPeriod": {"PERPETUAL": 1, "DAILY": 2, "WEEKLY": 3, "MONTHLY": 4, "QUARTERLY": 5},
     "InstrumentStatus": {
         "ACTIVE": 1,
