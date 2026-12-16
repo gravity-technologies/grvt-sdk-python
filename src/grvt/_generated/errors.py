@@ -248,6 +248,10 @@ class PositionClosingNotionalBelowMinimumError(ApiError):
     """2067 (HTTP 400): Order below minimum notional. Please try reducing your position again with a higher price or size."""
 
 
+class OrderSizeTooLargeError(ApiError):
+    """2068 (HTTP 400): Order size too large"""
+
+
 class LiquidationOrderNotSupportedError(ApiError):
     """2070 (HTTP 400): Liquidation Order is not supported"""
 
@@ -1124,6 +1128,7 @@ ERRORS: dict[int, type[ApiError]] = {
     2065: InvalidContractGrainSizeError,
     2066: NotionalBelowMinimumError,
     2067: PositionClosingNotionalBelowMinimumError,
+    2068: OrderSizeTooLargeError,
     2070: LiquidationOrderNotSupportedError,
     2080: InsufficientMarginError,
     2081: MaximumPositionSizeExceededError,
@@ -1393,6 +1398,7 @@ STATUSES: dict[int, int] = {
     2065: 400,
     2066: 400,
     2067: 400,
+    2068: 400,
     2070: 400,
     2080: 400,
     2081: 400,
