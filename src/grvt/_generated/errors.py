@@ -184,6 +184,10 @@ class LimitOrderWithoutLimitPriceError(ApiError):
     """2021 (HTTP 400): Limit Order must always be supplied with a limit price"""
 
 
+class OrderPriceTooLargeError(ApiError):
+    """2022 (HTTP 400): Order price too large"""
+
+
 class InvalidTimeInForceOrderbookError(ApiError):
     """2030 (HTTP 400): Orderbook Orders must have a TimeInForce of GTT/IOC/FOK"""
 
@@ -1112,6 +1116,7 @@ ERRORS: dict[int, type[ApiError]] = {
     2013: ClientOrderIDRepeatsError,
     2020: MarketOrderWithLimitPriceError,
     2021: LimitOrderWithoutLimitPriceError,
+    2022: OrderPriceTooLargeError,
     2030: InvalidTimeInForceOrderbookError,
     2031: InvalidTimeInForceRFQError,
     2032: PostOnlyWhenTakerOrderError,
@@ -1382,6 +1387,7 @@ STATUSES: dict[int, int] = {
     2013: 400,
     2020: 400,
     2021: 400,
+    2022: 400,
     2030: 400,
     2031: 400,
     2032: 400,
