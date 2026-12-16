@@ -1757,6 +1757,8 @@ class Fill(GrvtModel, kw_only=True):
     """The type of counterparty this fill was matched against (maker quote / resting order / forced-exit netting). Only set..."""
     fill_type: e.FillType | None = None
     """The kind of fill: a normal trade, a liquidation, or a settlement against GRVT"""
+    algo_order_id: str | None = None
+    """The algo order this fill's order is a sub-order of. Only set for algo sub-order fills; unset otherwise"""
 
 
 class FundingAccountSummary(GrvtModel, kw_only=True):

@@ -2733,6 +2733,7 @@ class Fill(m.GrvtModel, kw_only=True):
     rfq_id: str | None = msgspec.field(default=None, name="ri")
     counterparty_type: e.RfqCounterpartyType | None = msgspec.field(default=None, name="ct")
     fill_type: e.FillType | None = msgspec.field(default=None, name="ft")
+    algo_order_id: str | None = msgspec.field(default=None, name="ao")
 
 
 def to_full_Fill(t: Any) -> None:
@@ -2771,6 +2772,7 @@ def to_lite_Fill(v: m.Fill) -> Fill:
         rfq_id=v.rfq_id,
         counterparty_type=v.counterparty_type,
         fill_type=v.fill_type,
+        algo_order_id=v.algo_order_id,
     )
 
 
