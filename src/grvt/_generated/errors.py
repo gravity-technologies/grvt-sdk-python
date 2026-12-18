@@ -848,6 +848,10 @@ class VaultInvestSourceNeedsSpotTransfersError(ApiError):
     """7035 (HTTP 400): Spot transfers are not enabled, so only the funding account or the futures wallet of a trading account, in USDT, can..."""
 
 
+class VaultAmountInvalidError(ApiError):
+    """7041 (HTTP 400): The vault invest or redeem amount is invalid."""
+
+
 class UnknownTransactionTypeError(ApiError):
     """7100 (HTTP 500): Unknown transaction type"""
 
@@ -1282,6 +1286,7 @@ ERRORS: dict[int, type[ApiError]] = {
     7027: VaultConversionZeroOutputError,
     7028: VaultInvestAlreadyExecutedError,
     7035: VaultInvestSourceNeedsSpotTransfersError,
+    7041: VaultAmountInvalidError,
     7100: UnknownTransactionTypeError,
     7101: TransferAccountNotFoundError,
     7102: TransferSubAccountNotFoundError,
@@ -1553,6 +1558,7 @@ STATUSES: dict[int, int] = {
     7027: 400,
     7028: 400,
     7035: 400,
+    7041: 400,
     7100: 500,
     7101: 400,
     7102: 400,
