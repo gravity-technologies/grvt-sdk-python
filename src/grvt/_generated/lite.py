@@ -849,6 +849,7 @@ class ApiFundingRate(m.GrvtModel, kw_only=True):
     funding_rate_long_apr_pct: Decimal | None = msgspec.field(default=None, name="fr2")
     funding_rate_short_apr_pct: Decimal | None = msgspec.field(default=None, name="fr3")
     funding_multiplier: int | None = msgspec.field(default=None, name="fm")
+    funding_type: e.FundingType = msgspec.field(name="ft1")
 
 
 def to_full_ApiFundingRate(t: Any) -> None:
@@ -866,6 +867,7 @@ def to_lite_ApiFundingRate(v: m.ApiFundingRate) -> ApiFundingRate:
         funding_rate_long_apr_pct=v.funding_rate_long_apr_pct,
         funding_rate_short_apr_pct=v.funding_rate_short_apr_pct,
         funding_multiplier=v.funding_multiplier,
+        funding_type=v.funding_type,
     )
 
 
@@ -876,6 +878,7 @@ class ApiFundingRateRequest(m.GrvtModel, kw_only=True):
     limit: int | None = msgspec.field(default=None, name="l")
     cursor: str | None = msgspec.field(default=None, name="c")
     agg_type: e.FundingRateAggregationType | None = msgspec.field(default=None, name="at")
+    funding_types: list[e.FundingType] | None = msgspec.field(default=None, name="ft")
 
 
 def to_full_ApiFundingRateRequest(t: Any) -> None:
@@ -890,6 +893,7 @@ def to_lite_ApiFundingRateRequest(v: m.ApiFundingRateRequest) -> ApiFundingRateR
         limit=v.limit,
         cursor=v.cursor,
         agg_type=v.agg_type,
+        funding_types=v.funding_types,
     )
 
 

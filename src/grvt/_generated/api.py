@@ -1101,6 +1101,7 @@ class AsyncApi:
         limit: int | None = None,
         cursor: str | None = None,
         agg_type: m.e.FundingRateAggregationType | None = None,
+        funding_types: list[m.e.FundingType] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiFundingRateResponse:
         """Lookup the historical funding rate of a perpetual future."""
@@ -1111,6 +1112,7 @@ class AsyncApi:
             limit=limit,
             cursor=cursor,
             agg_type=agg_type,
+            funding_types=funding_types,
         )
         return await self.rt.call(
             specs.SETTLEMENT_FUNDING_RATE,
@@ -2458,6 +2460,7 @@ class SyncApi:
         limit: int | None = None,
         cursor: str | None = None,
         agg_type: m.e.FundingRateAggregationType | None = None,
+        funding_types: list[m.e.FundingType] | None = None,
         options: CallOptions | None = None,
     ) -> m.ApiFundingRateResponse:
         """Lookup the historical funding rate of a perpetual future."""
@@ -2469,6 +2472,7 @@ class SyncApi:
                 limit=limit,
                 cursor=cursor,
                 agg_type=agg_type,
+                funding_types=funding_types,
                 options=options,
             )
         )

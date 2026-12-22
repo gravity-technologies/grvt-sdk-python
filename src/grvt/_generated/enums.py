@@ -142,7 +142,7 @@ class FundingRateAggregationType(OpenEnum):
 
 
 class FundingType(OpenEnum):
-    """Kind of a funding payment record"""
+    """Kind of a funding record: regular funding, or special funding (a dividend)"""
 
     REGULAR = "REGULAR"
     SPECIAL = "SPECIAL"

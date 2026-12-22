@@ -552,6 +552,8 @@ class ApiFundingRate(GrvtModel, kw_only=True):
     """Stable perps only: the annual rate for retail shorts at this charge, in percent a year (`'-5'` = retail shorts paid 5%..."""
     funding_multiplier: int | None = None
     """Stable perps only: days of funding the charge covered, 3 on the triple day, else 1. Absent for other kinds."""
+    funding_type: e.FundingType
+    """REGULAR for the funding interval's rate; SPECIAL for a special funding (a dividend). Per unit, a SPECIAL row pays..."""
 
 
 class ApiFundingRateRequest(GrvtModel, kw_only=True):
@@ -569,6 +571,8 @@ class ApiFundingRateRequest(GrvtModel, kw_only=True):
     """The cursor to indicate when to start the query from"""
     agg_type: e.FundingRateAggregationType | None = None
     """Aggregation method for historical funding rate observations. Defaults to using the instrument-specific funding interval."""
+    funding_types: list[e.FundingType] | None = None
+    """Which funding records to return, newest first in one list. Defaults to REGULAR. SPECIAL (dividends) has no aggregation..."""
 
 
 class ApiFundingRateResponse(GrvtModel, kw_only=True):
